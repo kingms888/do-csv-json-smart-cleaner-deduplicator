@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>CSV/JSON Smart Cleaner & Deduplicator — clean, deduplicate & normalize data</title>
+  <meta name="description" content="Free online tool to clean CSV and JSON data: remove duplicates, trim whitespace, normalize dates, highlight anomalies. Works for Shopify, Etsy, Amazon, developer logs.">
+  <meta name="keywords" content="csv cleaner, csv deduplicate, clean csv data, json cleaner, data cleaning tool, remove duplicates from csv, csv data quality, csv/json tools, developer tools, shopify sellers">
+  <meta name="author" content="SmartCleaner">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="CSV/JSON Smart Cleaner & Deduplicator">
+  <meta property="og:description" content="Detect duplicates, trim whitespace, normalize dates, highlight anomalies. Free browser-based tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartcleaner.example.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV/JSON Smart Cleaner & Deduplicator">
+  <meta name="twitter:description" content="Clean & deduplicate CSV/JSON data instantly in your browser.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0b1a2e;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      padding: 1.5rem 1.8rem 2rem;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .subtitle {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 0.75rem;
+      background: #f0f7ff;
+      border-radius: 0 12px 12px 0;
+      padding: 0.5rem 1rem;
+    }
+    .tool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (min-width: 800px) {
+      .tool-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.8rem;
+      }
+      .input-section {
+        grid-column: 1 / 2;
+      }
+      .output-section {
+        grid-column: 2 / 3;
+      }
+      .controls {
+        grid-column: 1 / 3;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    textarea, select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      resize: vertical;
+      background: #f9fbfd;
+      transition: 0.2s;
+    }
+    textarea:focus {
+      border-color: #3b82f6;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+    .input-meta {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0 0.3rem;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+    .controls {
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      align-items: center;
+      border: 1px solid #e2e8f0;
+    }
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .controls select {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 40px;
+      padding: 0.3rem 1rem 0.3rem 0.8rem;
+      font-size: 0.9rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-left: auto;
+    }
+    .btn {
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .btn-primary {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #143048;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #3b82f6;
+      color: #1e4a7a;
+    }
+    .btn-outline:hover {
+      background: #eef4ff;
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+    .output-area {
+      background: #f9fbfd;
+      border-radius: 16px;
+      padding: 0.5rem;
+      border: 1px solid #e2e8f0;
+    }
+    #outputText {
+      min-height: 200px;
+      background: #ffffff;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin: 0.5rem 0 0.2rem;
+      font-size: 0.85rem;
+      background: #f1f5f9;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+    }
+    .stats span {
+      background: white;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #e2e8f0;
+    }
+    .anomaly-badge {
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 40px;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.3rem;
+    }
+    .placeholder-ad {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 0.6rem 1rem;
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px dashed #94a3b8;
+      color: #334155;
+      font-size: 0.85rem;
+    }
+    .placeholder-ad span {
+      opacity: 0.7;
+    }
+    .affiliate-resources {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      background: #f0fdf4;
+      border-radius: 20px;
+      border: 1px solid #bbf7d0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .affiliate-resources a {
+      color: #166534;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .privacy-note {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #dbeafe;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e4a7a;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🧹 CSV/JSON Smart Cleaner <span style="font-size:0.9rem; font-weight:400; background:#eef2ff; padding:0.1rem 0.8rem; border-radius:40px;">& deduplicator</span></h1>
+    <div class="subtitle">✨ Trim whitespace · Normalize dates · Detect duplicates · Highlight anomalies</div>
+  </header>
+
+  <div class="tool-grid">
+    <!-- INPUT -->
+    <div class="card input-section">
+      <h2>📄 Input data</h2>
+      <textarea id="inputText" placeholder='Paste CSV or JSON here... e.g.&#10;name,email,date,price&#10;Alice, alice@test.com , 2023-01-01, 10.5&#10;Bob, bob@test.com, 01/02/2023, 20&#10;Alice, alice@test.com , 2023-01-01, 10.5'>name,email,date,price
+Alice, alice@test.com , 2023-01-01, 10.5
+Bob, bob@test.com, 01/02/2023, 20
+Alice, alice@test.com , 2023-01-01, 10.5
+Charlie, charlie@test.com, 2023/03/15, 30
+Diana, diana@test.com, 2023-04-20, 25.5
+Bob, bob@test.com, 01/02/2023, 20
+Eve, eve@test.com, 2023-05-10, 40
+</textarea>
+      <div class="input-meta">
+        <span>🔹 CSV or JSON array of objects</span>
+        <span id="rowCount">~8 rows</span>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="card output-section">
+      <h2>✅ Cleaned output</h2>
+      <div class="output-area">
+        <textarea id="outputText" readonly placeholder="Cleaned data will appear here..." style="background:#ffffff; min-height:200px;"></textarea>
+      </div>
+      <div class="stats" id="statsPanel">
+        <span id="statRows">🔢 rows: —</span>
+        <span id="statDuplicates">♻️ duplicates removed: 0</span>
+        <span id="statAnomalies">⚠️ anomalies: 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLS (full width) -->
+  <div class="controls">
+    <label>⚙️ Format <select id="formatSelect">
+      <option value="csv">CSV</option>
+      <option value="json">JSON</option>
+    </select></label>
+    <label><input type="checkbox" id="trimWhitespace" checked> ✂️ Trim whitespace</label>
+    <label><input type="checkbox" id="normalizeDates" checked> 📅 Normalize dates (→ YYYY-MM-DD)</label>
+    <label><input type="checkbox" id="removeDuplicates" checked> ♻️ Deduplicate (all fields)</label>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="processBtn">▶ Clean & Deduplicate</button>
+      <button class="btn btn-outline" id="copyBtn">📋 Copy output</button>
+    </div>
+  </div>
+
+  <!-- AD PLACEHOLDER (visible) -->
+  <div class="placeholder-ad">
+    <span>📢 <strong>Ad space</strong> — Promote your data cleaning service / affiliate</span>
+    <span style="background:#e2e8f0; padding:0.1rem 0.8rem; border-radius:40px;">🔗 your-link-here</span>
+  </div>
+
+  <!-- AFFILIATE / RESOURCES -->
+  <div class="affiliate-resources">
+    <span>🛠️ <strong>Recommended tools:</strong></span>
+    <span><a href="#" target="_blank" rel="noopener">DataCleaner Pro (affiliate)</a> · <a href="#" target="_blank" rel="noopener">CSV Dedupe Plus</a> · <a href="#" target="_blank" rel="noopener">JSON Normalizer</a></span>
+    <span class="badge">affiliate</span>
+  </div>
+
+  <!-- PRIVACY NOTE + metrics -->
+  <div class="privacy-note">
+    <p>🔒 <strong>Privacy:</strong> All processing happens in your browser. No data is uploaded. Events may be counted anonymously for product improvement (if endpoint configured).</p>
+    <div class="footer-links">
+      <span>📊 <span id="metricIndicator">metrics idle</span></span>
+      <span>🧾 <a href="#" style="text-decoration:underline; color:#3b82f6;">Privacy policy</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- METRICS (lightweight) ----------
+    window.ORGANISM_METRICS_ENDPOINT = window.ORGANISM_METRICS_ENDPOINT || ''; // set externally if needed
+    function reportEvent(name, payload) {
+      if (window.ORGANISM_METRICS_ENDPOINT && typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.trim() !== '') {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: new Date().toISOString() });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(window.ORGANISM_METRICS_ENDPOINT, body);
+          } else {
+            fetch(window.ORGANISM_METRICS_ENDPOINT, { method: 'POST', body, keepalive: true });
+          }
+          document.getElementById('metricIndicator').innerText = '📡 event sent';
+        } catch (e) {
+          // silently fail
+        }
+      } else {
+        document.getElementById('metricIndicator').innerText = '⚪ no endpoint';
+      }
+    }
+    window.reportEvent = reportEvent; // expose globally
+
+    // ---------- DOM refs ----------
+    const inputText = document.getElementById('inputText');
+    const outputText = document.getElementById('outputText');
+    const formatSelect = document.getElementById('formatSelect');
+    const trimCheck = document.getElementById('trimWhitespace');
+    const dateCheck = document.getElementById('normalizeDates');
+    const dedupCheck = document.getElementById('removeDuplicates');
+    const processBtn = document.getElementById('processBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const statRows = document.getElementById('statRows');
+    const statDuplicates = document.getElementById('statDuplicates');
+    const statAnomalies = document.getElementById('statAnomalies');
+    const rowCountSpan = document.getElementById('rowCount');
+
+    // ---------- helpers ----------
+    function countRows(text, format) {
+      if (!text.trim()) return 0;
+      try {
+        if (format === 'json') {
+          const arr = JSON.parse(text);
+          return Array.isArray(arr) ? arr.length : 0;
+        } else {
+          // csv
+          const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+          return lines.length > 0 ? lines.length - 1 : 0; // exclude header
+        }
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function updateRowCount() {
+      const format = formatSelect.value;
+      const text = inputText.value;
+      const count = countRows(text, format);
+      rowCountSpan.innerText = `~${count} rows`;
+    }
+
+    inputText.addEventListener('input', updateRowCount);
+    formatSelect.addEventListener('change', updateRowCount);
+    updateRowCount();
+
+    // ---------- CORE PROCESSING ----------
+    function processData() {
+      const raw = inputText.value;
+      if (!raw.trim()) {
+        outputText.value = '';
+        statRows.innerText = '🔢 rows: 0';
+        statDuplicates.innerText = '♻️ duplicates removed: 0';
+        statAnomalies.innerText = '⚠️ anomalies: 0';
+        return;
+      }
+
+      const format = formatSelect.value;
+      let records = [];
+      let headerRow = [];
+      let isJson = false;
+
+      // PARSE
+      try {
+        if (format === 'json') {
+          isJson = true;
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) throw new Error('not array');
+          if (parsed.length === 0) { outputText.value = '[]'; updateStats(0,0,0); return; }
+          // assume array of objects
+          const keys = Object.keys(parsed[0]);
+          headerRow = keys;
+          records = parsed.map((obj, idx) => {
+            const row = keys.map(k => {
+              let val = obj[k] !== undefined ? String(obj[k]) : '';
+              return val;
+            });
+            return row;
+          });
+        } else {
+          // CSV
+          const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+          if (lines.length < 2) { outputText.value = 'CSV requires header + data rows'; return; }
+          headerRow = parseCSVLine(lines[0]);
+          records = lines.slice(1).map(line => parseCSVLine(line));
+        }
+      } catch (e) {
+        outputText.value = '⚠️ Parse error: ' + e.message;
+        return;
+      }
+
+      if (records.length === 0) {
+        outputText.value = isJson ? '[]' : headerRow.join(',');
+        updateStats(0,0,0);
+        return;
+      }
+
+      // deep copy for cleaning
+      let cleanedRecords = records.map(row => [...row]);
+      let anomalyCount = 0;
+      const anomaliesList = [];
+
+      // 1. Trim whitespace
+      if (trimCheck.checked) {
+        cleanedRecords = cleanedRecords.map(row => row.map(cell => {
+          const trimmed = cell.trim();
+          if (cell !== trimmed) anomalyCount++; // whitespace anomaly
+          return trimmed;
+        }));
+      }
+
+      // 2. Normalize dates (try to convert common formats to YYYY-MM-DD)
+      if (dateCheck.checked) {
+        cleanedRecords = cleanedRecords.map(row => row.map(cell => {
+          const dateNormalized = tryNormalizeDate(cell);
+          if (dateNormalized !== null) {
+            if (dateNormalized !== cell) anomalyCount++; // date format changed
+            return dateNormalized;
+          }
+          return cell;
+        }));
+      }
+
+      // 3. Deduplicate (based on all fields)
+      let duplicatesRemoved = 0;
+      if (dedupCheck.checked) {
+        const seen = new Set();
+        const unique = [];
+        for (let row of cleanedRecords) {
+          const key = row.join('|||');
+          if (seen.has(key)) {
+            duplicatesRemoved++;
+          } else {
+            seen.add(key);
+            unique.push(row);
+          }
+        }
+        cleanedRecords = unique;
+      }
+
+      // 4. anomaly highlight (we just count anomalies, but we can also mark in output? we count changes above)
+      // For simplicity we count anomalies from trim + date changes.
+      // Also detect missing values? we can count empties as anomalies
+      let emptyAnomalies = 0;
+      cleanedRecords.forEach(row => {
+        row.forEach(cell => {
+          if (cell === '' || cell === undefined || cell === null) emptyAnomalies++;
+        });
+      });
+      anomalyCount += emptyAnomalies;
+
+      // Build output string
+      let outputStr = '';
+      if (isJson) {
+        // rebuild JSON array of objects
+        const resultObjects = cleanedRecords.map(row => {
+          const obj = {};
+          headerRow.forEach((key, idx) => {
+            obj[key] = row[idx] || '';
+          });
+          return obj;
+        });
+        outputStr = JSON.stringify(resultObjects, null, 2);
+      } else {
+        // CSV
+        const headerLine = headerRow.join(',');
+        const dataLines = cleanedRecords.map(row => row.map(cell => {
+          // escape if contains comma or quotes
+          if (cell.includes(',') || cell.includes('"') || cell.includes('\n')) {
+            return '"' + cell.replace(/"/g, '""') + '"';
+          }
+          return cell;
+        }).join(','));
+        outputStr = [headerLine, ...dataLines].join('\n');
+      }
+
+      outputText.value = outputStr;
+      // update stats
+      const totalOriginal = records.length;
+      const totalCleaned = cleanedRecords.length;
+      statRows.innerText = `🔢 rows: ${totalCleaned} (from ${totalOriginal})`;
+      statDuplicates.innerText = `♻️ duplicates removed: ${duplicatesRemoved}`;
+      statAnomalies.innerText = `⚠️ anomalies: ${anomalyCount}`;
+
+      // report event (anonymous)
+      reportEvent('clean_process', {
+        format: format,
+        originalRows: totalOriginal,
+        cleanedRows: totalCleaned,
+        duplicatesRemoved: duplicatesRemoved,
+        anomalies: anomalyCount
+      });
+    }
+
+    // CSV line parser (simple)
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i+1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    // date normalization (simple)
+    function tryNormalizeDate(str) {
+      if (!str || typeof str !== 'string') return null;
+      const trimmed = str.trim();
+      // already YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+      // match 01/02/2023 or 01/02/23
+      let m = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) {
+        const month = m[1].padStart(2,'0');
+        const day = m[2].padStart(2,'0');
+        const year = m[3];
+        return `${year}-${month}-${day}`;
+      }
+      m = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
+      if (m) {
+        const month = m[1].padStart(2,'0');
+        const day = m[2].padStart(2,'0');
+        const year = '20' + m[3];
+        return `${year}-${month}-${day}`;
+      }
+      // 2023/03/15
+      m = trimmed.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (m) {
+        const month = m[2].padStart(2,'0');
+        const day = m[3].padStart(2,'0');
+        return `${m[1]}-${month}-${day}`;
+      }
+      // 15.01.2023 (european) -> treat as DD.MM.YYYY
+      m = trimmed.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (m) {
+        const day = m[1].padStart(2,'0');
+        const month = m[2].padStart(2,'0');
+        return `${m[3]}-${month}-${day}`;
+      }
+      return null; // not a recognizable date
+    }
+
+    function updateStats(rows, dup, anom) {
+      statRows.innerText = `🔢 rows: ${rows}`;
+      statDuplicates.innerText = `♻️ duplicates removed: ${dup}`;
+      statAnomalies.innerText = `⚠️ anomalies: ${anom}`;
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    processBtn.addEventListener('click', processData);
+
+    copyBtn.addEventListener('click', function() {
+      if (!outputText.value) return;
+      navigator.clipboard.writeText(outputText.value).then(() => {
+        copyBtn.innerText = '✅ Copied!';
+        setTimeout(() => { copyBtn.innerText = '📋 Copy output'; }, 1800);
+        reportEvent('copy_output', { format: formatSelect.value });
+      }).catch(() => {
+        alert('Copy failed, select text manually.');
+      });
+    });
+
+    // auto-process on page load (with sample)
+    window.addEventListener('DOMContentLoaded', function() {
+      processData();
+      reportEvent('page_view', { tool: 'csv-json-smart-cleaner' });
+    });
+
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
